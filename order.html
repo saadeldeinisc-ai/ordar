@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1120">
+<title>بوابة الصيدلي للطلبات المباشرة — ISC Pro</title>
+<style>
+  :root {
+    --primary: #0b1120;
+    --primary-2: #172554;
+    --accent: #d4af37;
+    --accent-soft: #fef9c3;
+    --brand-btn: #0284c7;
+    --green: #059669;
+    --amber: #d97706;
+    --red: #dc2626;
+    --bg: #eef2f7;
+    --card: #ffffff;
+    --card-2: #f8fafc;
+    --border: #dbe3ec;
+    --text: #0f172a;
+    --muted: #64748b;
+    --shadow: 0 4px 16px rgba(15,23,42,0.06);
+  }
+  /* 5 Color Palettes */
+  [data-palette="navy_gold"] { --primary:#0b1120; --primary-2:#172554; --accent:#d4af37; --brand-btn:#0284c7; }
+  [data-palette="medical_blue"] { --primary:#0c4a6e; --primary-2:#0284c7; --accent:#38bdf8; --brand-btn:#0284c7; }
+  [data-palette="emerald"] { --primary:#064e3b; --primary-2:#059669; --accent:#34d399; --brand-btn:#059669; }
+  [data-palette="plum"] { --primary:#4c1d95; --primary-2:#7c3aed; --accent:#f472b6; --brand-btn:#7c3aed; }
+  [data-palette="slate"] { --primary:#1e293b; --primary-2:#334155; --accent:#f59e0b; --brand-btn:#0f766e; }
+
+  /* Dark Mode */
+  [data-mode="dark"] {
+    --bg: #0b1120;
+    --card: #131c31;
+    --card-2: #1a2640;
+    --border: #253453;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg); color: var(--text); direction: rtl;
+    padding-bottom: 84px; transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  /* Header */
+  .app-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+    color: #fff; padding: 12px 14px 14px 14px;
+    border-bottom: 3px solid var(--accent);
+    position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+  }
+  .hd-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .hd-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .hd-logo {
+    width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.12);
+    border: 1.5px solid var(--accent); display: flex; align-items: center; justify-content: center;
+    overflow: hidden; flex-shrink: 0; font-weight: 900; font-size: 13px; color: #fff;
+  }
+  .hd-logo img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 2px; }
+  .hd-title { font-size: 15.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hd-sub { font-size: 11px; opacity: 0.88; font-weight: 700; margin-top: 1px; }
+  .hd-btns { display: flex; gap: 5px; flex-shrink: 0; }
+  .icon-pill {
+    position: relative; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12);
+    color: #fff; border-radius: 10px; width: 36px; height: 36px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: pointer;
+  }
+  .icon-pill .badge-dot {
+    position: absolute; top: -4px; left: -4px; background: #ef4444; color: #fff;
+    font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 99px; display: none;
+  }
+
+  .hd-search-row { display: flex; gap: 6px; margin-top: 10px; }
+  .search-inp {
+    flex: 1; padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.95); color: #0f172a; font-family: inherit;
+    font-size: 13px; font-weight: 700; outline: none;
+  }
+  [data-mode="dark"] .search-inp { background: #1e293b; color: #f8fafc; border-color: #334155; }
+  .view-toggle-btn {
+    border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.16);
+    color: #fff; border-radius: 11px; padding: 0 11px; font-family: inherit;
+    font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+
+  /* Container */
+  .container { max-width: 900px; margin: 0 auto; padding: 12px; }
+
+  /* Motivation / Streak Banner */
+  .promo-banner {
+    background: linear-gradient(135deg, var(--primary-2), var(--primary));
+    color: #fff; border: 1.5px solid var(--accent); border-radius: 14px;
+    padding: 10px 13px; margin-bottom: 11px; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; box-shadow: var(--shadow);
+  }
+  .promo-banner b { color: #fde047; }
+
+  /* Info strip */
+  .ph-info-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px;
+  }
+  .ph-stat-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 8px 10px; text-align: center; box-shadow: var(--shadow);
+  }
+  .ph-stat-card .l { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+  .ph-stat-card .v { font-size: 14px; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  /* Companies Grid */
+  .section-title {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin: 4px 0 10px 0; font-size: 14.5px; font-weight: 900;
+  }
+  .companies-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;
+  }
+  .comp-card {
+    position: relative; background: var(--card); border: 1.5px solid var(--border);
+    border-top: 3.5px solid var(--accent); border-radius: 15px; padding: 14px 11px;
+    text-align: center; cursor: pointer; box-shadow: var(--shadow);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .comp-card:active { transform: scale(0.97); }
+  .comp-ico {
+    width: 48px; height: 48px; margin: 0 auto 8px auto; border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+    color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px;
+    border: 1.5px solid var(--accent);
+  }
+  .comp-name { font-size: 13.5px; font-weight: 900; line-height: 1.3; }
+  .comp-meta { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 3px; }
+  .comp-deal-tag {
+    position: absolute; top: 8px; left: 8px; background: linear-gradient(135deg,#dc2626,#b91c1c);
+    color: #fff; font-size: 9.5px; font-weight: 900; padding: 2px 7px; border-radius: 99px;
+  }
+
+  /* Products Grid & List */
+  .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 680px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+  .products-list { display: flex; flex-direction: column; gap: 9px; }
+
+  .prod-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 10px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    justify-content: space-between; gap: 7px; position: relative;
+  }
+  .prod-card.in-cart { border-color: var(--green); box-shadow: 0 0 0 2px rgba(5,150,105,0.22); }
+  .products-list .prod-card { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .products-list .prod-img { width: 64px; height: 64px; margin: 0; flex-shrink: 0; }
+  .products-list .prod-info { flex: 1; min-width: 170px; }
+  .products-list .prod-ctrl { width: 100%; }
+
+  .prod-img {
+    width: 100%; height: 115px; border-radius: 10px; background: var(--card-2);
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .prod-img img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .prod-name { font-size: 13px; font-weight: 900; line-height: 1.3; }
+  .prod-comp { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+  .price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 3px; }
+  .price-net { font-size: 14px; font-weight: 900; color: var(--brand-btn); }
+  .price-old { font-size: 11px; color: var(--muted); text-decoration: line-through; }
+  .price-pub { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+  .avail-pill {
+    display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+  }
+  .avail-ok { background: #dcfce7; color: #166534; }
+  .avail-low { background: #fef3c7; color: #92400e; }
+  .avail-quota { background: #e0f2fe; color: #0369a1; }
+  .app-disc-badge {
+    position: absolute; top: 8px; left: 8px; background: linear-gradient(135deg,#dc2626,#ea580c);
+    color: #fff; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 99px;
+    box-shadow: 0 3px 8px rgba(220,38,38,0.3);
+  }
+
+  /* Multi-Offer Chips */
+  .offers-wrap { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+  .offer-chip {
+    border: 1.5px solid #f59e0b; background: #fffbeb; color: #92400e;
+    border-radius: 8px; padding: 3px 7px; font-size: 10.5px; font-weight: 900;
+    cursor: pointer; font-family: inherit; transition: all 0.14s ease;
+  }
+  .offer-chip.exceptional { border-color: #dc2626; background: #fef2f2; color: #b91c1c; }
+  .offer-chip.active-offer { background: #059669; border-color: #059669; color: #fff; }
+
+  /* Qty controls */
+  .qty-bar { display: flex; align-items: center; gap: 5px; margin-top: 4px; }
+  .qty-btn {
+    width: 32px; height: 32px; border: none; border-radius: 9px;
+    background: var(--primary-2); color: #fff; font-size: 16px; font-weight: 900; cursor: pointer;
+  }
+  .qty-inp {
+    flex: 1; min-width: 44px; text-align: center; padding: 5px; border-radius: 9px;
+    border: 1.5px solid var(--border); background: var(--card-2); color: var(--text);
+    font-family: inherit; font-size: 13.5px; font-weight: 900;
+  }
+
+  /* Buttons */
+  .btn {
+    border: none; border-radius: 11px; padding: 10px 14px; font-family: inherit;
+    font-size: 13px; font-weight: 900; cursor: pointer; color: #fff;
+    background: var(--brand-btn); transition: opacity 0.14s ease;
+  }
+  .btn:active { opacity: 0.85; }
+  .btn-green { background: #059669; }
+  .btn-amber { background: #d97706; }
+  .btn-red { background: #dc2626; }
+  .btn-dark { background: var(--primary); }
+  .btn-soft { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+
+  /* Cards & Boxes */
+  .box-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+    padding: 14px; box-shadow: var(--shadow); margin-bottom: 12px;
+  }
+  .progress-track {
+    width: 100%; height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 6px;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, #10b981, #d4af37); border-radius: 99px; transition: width 0.3s ease;
+  }
+
+  /* Loyalty Card Luxury Visual */
+  .loyalty-visual-card {
+    background: linear-gradient(135deg, #0b1120 0%, #172554 55%, #0f172a 100%);
+    color: #fff; border: 2px solid #d4af37; border-radius: 18px;
+    padding: 16px; position: relative; overflow: hidden;
+    box-shadow: 0 14px 36px rgba(11,17,32,0.35); margin-bottom: 12px;
+  }
+  .loyalty-visual-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #b48a1e, #fde047, #38bdf8);
+  }
+  .stamps-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 10px; margin: 14px 0;
+  }
+  .stamp-slot {
+    aspect-ratio: 1 / 1; border-radius: 50%; border: 2px dashed rgba(212,175,55,0.45);
+    background: rgba(255,255,255,0.05); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 4px;
+    position: relative;
+  }
+  .stamp-slot.stamped {
+    border: 2.5px solid #d4af37;
+    background: radial-gradient(circle, rgba(255,255,255,0.96) 0%, rgba(254,249,195,0.95) 70%, rgba(212,175,55,0.35) 100%);
+    color: #0b1120; box-shadow: 0 0 16px rgba(212,175,55,0.45);
+  }
+  .stamp-slot .st-logo {
+    width: 38px; height: 38px; object-fit: contain; border-radius: 50%;
+  }
+  .stamp-slot .st-seal {
+    width: 38px; height: 38px; border-radius: 50%; border: 2px solid #0b1120;
+    background: #0b1120; color: #fde047; font-size: 11px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; letter-spacing: 0.5px;
+  }
+  .stamp-slot .st-date { font-size: 8.5px; font-weight: 900; color: #0f172a; margin-top: 2px; direction: ltr; }
+  .claim-code-box {
+    background: linear-gradient(135deg, #fef9c3, #fde047); color: #0b1120;
+    border: 2px solid #b48a1e; border-radius: 12px; padding: 10px; text-align: center;
+    margin: 10px 0;
+  }
+  .claim-code-box .cc-num {
+    font-family: Consolas, monospace; font-size: 19px; font-weight: 900; letter-spacing: 1.5px; direction: ltr;
+  }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+    background: var(--card); border-top: 1.5px solid var(--border);
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px; box-shadow: 0 -4px 18px rgba(0,0,0,0.08);
+  }
+  .bn-item {
+    border: none; background: transparent; color: var(--muted); font-family: inherit;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 10.5px; font-weight: 800; cursor: pointer; position: relative; padding: 4px 2px;
+  }
+  .bn-item .bi { font-size: 19px; line-height: 1.1; }
+  .bn-item.active { color: var(--brand-btn); }
+  .bn-badge {
+    position: absolute; top: 0; left: 16%; background: #dc2626; color: #fff;
+    font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 99px; display: none;
+  }
+
+  /* Modals */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(11,17,32,0.68); backdrop-filter: blur(3px);
+    align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-card {
+    background: var(--card); color: var(--text); width: 100%; max-width: 440px;
+    max-height: 88vh; overflow-y: auto; border-radius: 18px; padding: 18px;
+    border: 1.5px solid var(--border); box-shadow: 0 22px 55px rgba(0,0,0,0.35);
+  }
+  .inp-field {
+    width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid var(--border);
+    background: var(--card-2); color: var(--text); font-family: inherit; font-size: 13.5px;
+    font-weight: 700; margin-bottom: 9px; outline: none;
+  }
+  .palette-dots { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 12px 0; }
+  .pal-dot {
+    width: 44px; height: 44px; border-radius: 12px; cursor: pointer;
+    border: 3px solid transparent; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 900; font-size: 16px;
+  }
+  .pal-dot.selected { border-color: #fde047; transform: scale(1.08); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+
+  .toast {
+    position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%);
+    background: #0b1120; color: #fff; padding: 10px 18px; border-radius: 99px;
+    font-size: 12.5px; font-weight: 800; z-index: 400; display: none;
+    border: 1px solid #d4af37; box-shadow: 0 8px 24px rgba(0,0,0,0.3); white-space: nowrap;
+  }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="hd-top">
+    <div class="hd-brand">
+      <div class="hd-logo" id="hdLogoBox">ISC</div>
+      <div style="min-width:0;">
+        <div class="hd-title" id="hdWhName">بوابة الصيدلي للطلبات</div>
+        <div class="hd-sub" id="hdPharmLbl">جاري التحميل...</div>
+      </div>
+    </div>
+    <div class="hd-btns">
+      <button class="icon-pill" onclick="toggleDarkMode()" id="btnDarkMode" title="الوضع الليلي / النهاري">🌙</button>
+      <button class="icon-pill" onclick="openThemeModal()" title="ألوان التطبيق">🎨</button>
+      <button class="icon-pill" onclick="openNotifsModal()" title="الإشعارات وأكواد الحسم">🔔<span class="badge-dot" id="notifDot">0</span></button>
+      <button class="icon-pill" onclick="openProfileModal()" title="بيانات الصيدلية">🏥</button>
+      <button class="icon-pill" onclick="loadCatalog(true)" title="تحديث">🔄</button>
+    </div>
+  </div>
+  <div class="hd-search-row">
+    <input id="globalSearchInp" class="search-inp" placeholder="🔍 بحث سريع بأي صنف أو شركة أو عرض..." oninput="onGlobalSearch()">
+    <button class="view-toggle-btn" id="btnViewMode" onclick="toggleViewMode()">📋 قائمة</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Access Locked Banner (if pending or blocked) -->
+  <div id="accessBlockedBox" class="box-card" style="display:none;text-align:center;border:2px solid #dc2626;padding:24px;">
+    <div style="font-size:38px;margin-bottom:8px;">⏳</div>
+    <div id="accessBlockedMsg" style="font-size:15px;font-weight:900;line-height:1.7;margin-bottom:14px;"></div>
+    <button class="btn" onclick="openProfileModal()">تعديل بيانات الصيدلية</button>
+    <button class="btn btn-green" style="margin-right:6px;" onclick="loadCatalog(true)">🔄 إعادة التحقق</button>
+  </div>
+
+  <div id="mainAppContent">
+    <!-- Top Pharmacist Stats -->
+    <div class="ph-info-strip">
+      <div class="ph-stat-card"><div class="l">الرصيد الحالي</div><div class="v" id="stBalance" style="color:var(--brand-btn);">0</div></div>
+      <div class="ph-stat-card"><div class="l">توفيراتك بالحسومات</div><div class="v" id="stSaved" style="color:#059669;">0</div></div>
+      <div class="ph-stat-card" onclick="switchTab('loyalty')" style="cursor:pointer;"><div class="l">بطاقة الولاء</div><div class="v" id="stLoyaltyMini" style="color:#d97706;">—</div></div>
+    </div>
+
+    <!-- Dynamic Streak / Special Discount Banner -->
+    <div id="streakBanner" class="promo-banner" style="display:none;"></div>
+
+    <!-- TAB 1: COMPANIES & PRODUCTS -->
+    <div id="pane_shop" class="tab-pane active">
+      <div id="companiesSection">
+        <div class="section-title">
+          <span>🏭 الشركات والوكالات المعتمدة</span>
+          <span style="font-size:11.5px;color:var(--muted);" id="compCountLbl">0 شركة</span>
+        </div>
+        <div class="companies-grid" id="companiesGrid"></div>
+      </div>
+
+      <div id="productsSection" style="display:none;">
+        <div class="section-title">
+          <button class="btn btn-soft" style="padding:6px 11px;font-size:12px;" onclick="backToCompanies()">→ كافة الشركات</button>
+          <span id="activeCompTitle" style="flex:1;text-align:center;">الأصناف</span>
+          <span style="font-size:11.5px;color:var(--muted);" id="activeCompCount">0</span>
+        </div>
+        <div id="productsContainer" class="products-grid"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SPECIAL OFFERS & DISCOUNTS -->
+    <div id="pane_offers" class="tab-pane">
+      <div class="section-title"><span>🔥 الحسومات والعروض الخاصة بالتطبيق</span></div>
+      <div id="appDiscountsList"></div>
+      <div class="section-title" style="margin-top:14px;"><span>🎁 أصناف عليها عروض وحسومات مميزة</span></div>
+      <div id="featuredOffersGrid" class="products-grid"></div>
+    </div>
+
+    <!-- TAB 3: LOYALTY CARD -->
+    <div id="pane_loyalty" class="tab-pane">
+      <div id="loyaltyContainer"></div>
+    </div>
+
+    <!-- TAB 4: CART -->
+    <div id="pane_cart" class="tab-pane">
+      <div class="section-title">
+        <span>🛒 سلة الطلبية</span>
+        <button class="btn btn-soft" style="padding:5px 10px;font-size:11.5px;" onclick="clearCart()">🗑️ تفريغ</button>
+      </div>
+      <div id="cartBoosterBox" style="display:none;" class="promo-banner"></div>
+      <div id="cartItemsWrap"></div>
+
+      <div id="cartCheckoutBox" class="box-card" style="display:none;">
+        <div style="font-size:12.5px;font-weight:900;margin-bottom:6px;">🎟️ هل لديك رمز حسم خاص (Promo Code)؟</div>
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <input id="promoCodeInp" class="inp-field" style="margin:0;flex:1;text-transform:uppercase;direction:ltr;text-align:center;font-weight:900;" placeholder="أدخل رمز الحسم..." oninput="renderCart()">
+          <button class="btn btn-amber" style="padding:0 14px;" onclick="applyPromoManual()">تطبيق</button>
+        </div>
+        <div id="promoStatusLbl" style="font-size:11.5px;font-weight:800;margin-bottom:8px;"></div>
+
+        <input id="orderNotesInp" class="inp-field" placeholder="ملاحظات إضافية على الطلبية (اختياري)...">
+
+        <div id="cartTotalsBox" style="background:var(--card-2);border:1.5px solid var(--border);border-radius:12px;padding:11px;margin-bottom:12px;font-size:13px;"></div>
+        <button class="btn btn-green" style="width:100%;padding:13px;font-size:15px;" id="btnSubmitOrder" onclick="submitPharmacyOrder()">✅ إرسال الطلبية الآن</button>
+      </div>
+    </div>
+
+    <!-- TAB 5: MY ORDERS -->
+    <div id="pane_orders" class="tab-pane">
+      <div class="section-title"><span>📋 طلبياتي السابقة وتوفيراتي</span></div>
+      <div id="myOrdersWrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="bn-item active" id="bn_shop" onclick="switchTab('shop')"><span class="bi">🏭</span><span>الشركات</span></button>
+  <button class="bn-item" id="bn_offers" onclick="switchTab('offers')"><span class="bi">🔥</span><span>الحسومات</span></button>
+  <button class="bn-item" id="bn_loyalty" onclick="switchTab('loyalty')"><span class="bi">🏅</span><span>الولاء</span></button>
+  <button class="bn-item" id="bn_cart" onclick="switchTab('cart')"><span class="bi">🛒</span><span>السلة</span><span class="bn-badge" id="cartBadge">0</span></button>
+  <button class="bn-item" id="bn_orders" onclick="switchTab('orders')"><span class="bi">📋</span><span>طلبياتي</span></button>
+</nav>
+
+<!-- Profile Modal -->
+<div class="modal-bg" id="profileModal">
+  <div class="modal-card">
+    <h3 style="margin:0 0 12px 0;font-size:16px;">🏥 بيانات الصيدلية للدخول والطلب</h3>
+    <input id="profName" class="inp-field" placeholder="اسم الصيدلية (مثال: صيدلية الشفاء)">
+    <input id="profRegion" class="inp-field" placeholder="المنطقة (مثال: المزة / قدسيا)">
+    <input id="profAddress" class="inp-field" placeholder="العنوان التفصيلي">
+    <input id="profPhone" class="inp-field" dir="ltr" style="text-align:right;" placeholder="رقم الموبايل / واتساب (09xxxxxxxx)">
+    <button class="btn btn-green" style="width:100%;" onclick="saveProfile()">💾 حفظ البيانات والدخول</button>
+  </div>
+</div>
+
+<!-- Theme & Colors Modal -->
+<div class="modal-bg" id="themeModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card" style="text-align:center;">
+    <h3 style="margin:0 0 8px 0;font-size:16px;">🎨 تخصيص ألوان ومظهر التطبيق</h3>
+    <p style="font-size:12px;color:var(--muted);margin:0 0 10px 0;">اختر اللون المفضل لديك والوضع الليلي أو النهاري:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+      <button class="btn btn-soft" onclick="setColorMode('light')">☀️ الوضع النهاري</button>
+      <button class="btn btn-dark" onclick="setColorMode('dark')">🌙 الوضع الليلي</button>
+    </div>
+    <div class="palette-dots" id="paletteDots">
+      <div class="pal-dot" data-pal="navy_gold" style="background:linear-gradient(135deg,#0b1120,#d4af37);" onclick="setPalette('navy_gold')" title="كحلي وذهبي">★</div>
+      <div class="pal-dot" data-pal="medical_blue" style="background:linear-gradient(135deg,#0c4a6e,#38bdf8);" onclick="setPalette('medical_blue')" title="أزرق طبي">✚</div>
+      <div class="pal-dot" data-pal="emerald" style="background:linear-gradient(135deg,#064e3b,#34d399);" onclick="setPalette('emerald')" title="زمردي صيدلاني">✦</div>
+      <div class="pal-dot" data-pal="plum" style="background:linear-gradient(135deg,#4c1d95,#f472b6);" onclick="setPalette('plum')" title="بنفسجي تجميلي">✿</div>
+      <div class="pal-dot" data-pal="slate" style="background:linear-gradient(135deg,#1e293b,#f59e0b);" onclick="setPalette('slate')" title="رمادي فحمي">◆</div>
+    </div>
+    <button class="btn" style="width:100%;margin-top:8px;" onclick="document.getElementById('themeModal').classList.remove('open')">تم</button>
+  </div>
+</div>
+
+<!-- Notifications & Special Messages Modal -->
+<div class="modal-bg" id="notifsModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="margin:0;font-size:16px;">🔔 الرسائل وعروض الحسومات الخاصة</h3>
+      <button class="btn btn-soft" style="padding:5px 10px;font-size:11.5px;" onclick="document.getElementById('notifsModal').classList.remove('open')">إغلاق</button>
+    </div>
+    <div id="notifsListWrap"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxXX-qw_H4-hb4zmgDQ5uca_r2JXRA0z-w-ft6g59msv8DYcDo1LIzjtihgG-keDBy_/exec";
+let profile = JSON.parse(localStorage.getItem("ISC_PHARM_PROFILE_V4") || localStorage.getItem("ISC_PHARM_PROFILE") || "null") || { pharmacy_name: "", region_name: "", address: "", phone: "" };
+let catalog = { warehouse_name: "شركة ISC التجارية", warehouse_logo: "", warehouse_phone: "", companies: [], products: [], balance: 0, rep_name: "", orders: [], notifications: [], discounts: [], app_orders_this_month: 0, total_saved: 0, loyalty_config: null, loyalty_card: null, completed_cards_count: 0 };
+let cart = JSON.parse(localStorage.getItem("ISC_PHARM_CART_V4") || "{}");
+let activeCompany = "";
+let viewMode = localStorage.getItem("ISC_PHARM_VIEW_MODE") || "grid";
+let seenNotifs = JSON.parse(localStorage.getItem("ISC_PHARM_SEEN_NOTIFS") || "[]");
+
+// Theme init
+function initTheme() {
+  const mode = localStorage.getItem("ISC_PHARM_MODE") || "light";
+  const pal = localStorage.getItem("ISC_PHARM_PALETTE") || "navy_gold";
+  document.documentElement.setAttribute("data-mode", mode);
+  document.documentElement.setAttribute("data-palette", pal);
+  const b = document.getElementById("btnDarkMode");
+  if (b) b.textContent = mode === "dark" ? "☀️" : "🌙";
+  document.querySelectorAll(".pal-dot").forEach(d => d.classList.toggle("selected", d.getAttribute("data-pal") === pal));
+}
+function setColorMode(m) { localStorage.setItem("ISC_PHARM_MODE", m); initTheme(); }
+function toggleDarkMode() { const cur = document.documentElement.getAttribute("data-mode") || "light"; setColorMode(cur === "dark" ? "light" : "dark"); }
+function setPalette(p) { localStorage.setItem("ISC_PHARM_PALETTE", p); initTheme(); }
+function openThemeModal() { initTheme(); document.getElementById("themeModal").classList.add("open"); }
+
+function normAr(s) { return String(s || "").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\u064B-\u065F\u0670]/g,"").replace(/\s+/g," ").trim(); }
+function fmtInt(n) { return String(Math.round(Number(n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = "none", 2600); }
+
+function saveCart() { try { localStorage.setItem("ISC_PHARM_CART_V4", JSON.stringify(cart)); } catch(e){} updateCartBadge(); }
+function updateCartBadge() {
+  const cnt = Object.values(cart).filter(x => Number(x.qty || 0) > 0).length;
+  const b = document.getElementById("cartBadge");
+  if (b) { b.textContent = fmtInt(cnt); b.style.display = cnt > 0 ? "inline-block" : "none"; }
+}
+
+function toggleViewMode() {
+  viewMode = (viewMode === "grid") ? "list" : "grid";
+  localStorage.setItem("ISC_PHARM_VIEW_MODE", viewMode);
+  document.getElementById("btnViewMode").textContent = viewMode === "grid" ? "📋 قائمة" : "🖼️ صور";
+  renderActiveProducts();
+}
+
+function openProfileModal() {
+  document.getElementById("profName").value = profile.pharmacy_name || "";
+  document.getElementById("profRegion").value = profile.region_name || "";
+  document.getElementById("profAddress").value = profile.address || "";
+  document.getElementById("profPhone").value = profile.phone || "";
+  document.getElementById("profileModal").classList.add("open");
+}
+
+function saveProfile() {
+  const n = document.getElementById("profName").value.trim();
+  if (!n) { alert("يرجى إدخال اسم الصيدلية"); return; }
+  profile = {
+    pharmacy_name: n,
+    region_name: document.getElementById("profRegion").value.trim(),
+    address: document.getElementById("profAddress").value.trim(),
+    phone: document.getElementById("profPhone").value.trim()
+  };
+  localStorage.setItem("ISC_PHARM_PROFILE_V4", JSON.stringify(profile));
+  document.getElementById("profileModal").classList.remove("open");
+  loadCatalog(true);
+}
+
+async function apiCall(payload) {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  return await res.json();
+}
+
+async function loadCatalog(showMsg = false) {
+  if (!profile.pharmacy_name) { openProfileModal(); return; }
+  if (showMsg) showToast("جاري تحديث الكتالوج والعروض...");
+  try {
+    const res = await apiCall({
+      action: "pharmacy_get_catalog",
+      pharmacy_name: profile.pharmacy_name,
+      region_name: profile.region_name,
+      address: profile.address,
+      phone: profile.phone
+    });
+    if (!res.ok) {
+      document.getElementById("hdWhName").textContent = res.warehouse_name || "بوابة الصيدلي";
+      document.getElementById("mainAppContent").style.display = "none";
+      document.getElementById("accessBlockedBox").style.display = "block";
+      document.getElementById("accessBlockedMsg").textContent = res.message || "حسابك بانتظار موافقة الإدارة.";
+      return;
+    }
+    catalog = res;
+    document.getElementById("accessBlockedBox").style.display = "none";
+    document.getElementById("mainAppContent").style.display = "block";
+    renderAll();
+    if (showMsg) showToast("تم التحديث بنجاح ✓");
+  } catch (e) {
+    showToast("تعذر الاتصال بالسيرفر، تأكد من الإنترنت");
+  }
+}
+
+function getDirectItemDiscount(pr) {
+  const dList = catalog.discounts || [];
+  return dList.find(d =>
+    d.mode === "item_direct" && (
+      (d.target_item && normAr(d.target_item) === normAr(pr.item_name)) ||
+      (!d.target_item && d.target_company && normAr(d.target_company) === normAr(pr.company_name))
+    )
+  ) || null;
+}
+
+function renderAll() {
+  document.getElementById("hdWhName").textContent = catalog.warehouse_name || "شركة ISC التجارية";
+  document.getElementById("hdPharmLbl").textContent = `🏥 ${profile.pharmacy_name}${catalog.region_name ? ' • ' + catalog.region_name : ''}`;
+  const lBox = document.getElementById("hdLogoBox");
+  if (catalog.warehouse_logo) lBox.innerHTML = `<img src="${esc(catalog.warehouse_logo)}" alt="logo">`;
+  else lBox.textContent = "ISC";
+
+  document.getElementById("stBalance").textContent = fmtInt(catalog.balance || 0);
+  document.getElementById("stSaved").textContent = fmtInt(catalog.total_saved || 0);
+  const lc = catalog.loyalty_card;
+  const lCfg = catalog.loyalty_config || {};
+  document.getElementById("stLoyaltyMini").textContent = lc
+    ? (lc.status === "completed" ? "🎉 مكتملة!" : `${fmtInt(lc.stamps_count || 0)} / ${fmtInt(lCfg.required_orders || 5)}`)
+    : "اشترك الآن";
+
+  document.getElementById("btnViewMode").textContent = viewMode === "grid" ? "📋 قائمة" : "🖼️ صور";
+
+  // Streak Motivation Banner
+  const streak = (catalog.discounts || []).find(d => d.mode === "streak" && Number(d.min_orders_count || 0) > 0);
+  const sb = document.getElementById("streakBanner");
+  if (streak && sb) {
+    const done = Number(catalog.app_orders_this_month || 0);
+    const req = Number(streak.min_orders_count || 3);
+    const rem = Math.max(0, req - (done + 1));
+    const discTxt = streak.discount_type === "fixed" ? (fmtInt(streak.discount_value) + " ل.س") : (streak.discount_value + "%");
+    sb.style.display = "flex";
+    sb.innerHTML = rem === 0
+      ? `<div>🎉 <b>مبروك!</b> طلبك القادم مؤهل تلقائياً لحسم <b>${discTxt}</b> (${esc(streak.title)})</div><span style="font-size:20px;">🔥</span>`
+      : `<div>🎯 طلبياتك هذا الشهر: <b>${fmtInt(done)} / ${fmtInt(req)}</b> — متبقي <b>${fmtInt(rem)}</b> طلب لتفعيل حسم <b>${discTxt}</b> تلقائياً!</div><span style="font-size:20px;">⚡</span>`;
+  } else if (sb) { sb.style.display = "none"; }
+
+  renderCompaniesGrid();
+  if (activeCompany) renderActiveProducts();
+  renderOffersTab();
+  renderLoyaltyTab();
+  renderCart();
+  renderMyOrders();
+  renderNotificationsBadge();
+  updateCartBadge();
+}
+
+function renderCompaniesGrid() {
+  const comps = catalog.companies || [];
+  document.getElementById("compCountLbl").textContent = `${fmtInt(comps.length)} شركة / وكالة`;
+  document.getElementById("companiesGrid").innerHTML = comps.map(c => {
+    const hasDeal = (catalog.products || []).some(p =>
+      normAr(p.company_name) === normAr(c.name) &&
+      ((p.offers && p.offers.length > 0) || p.offer_text || getDirectItemDiscount(p))
+    );
+    return `<div class="comp-card" onclick="openCompany('${esc(c.name).replace(/'/g,"\\'")}')">
+      ${hasDeal ? '<span class="comp-deal-tag">🔥 عروض</span>' : ''}
+      <div class="comp-ico">🏭</div>
+      <div class="comp-name">${esc(c.name)}</div>
+      <div class="comp-meta">${esc(c.entity_type || 'وكالة')} • ${fmtInt(c.count)} صنف</div>
+    </div>`;
+  }).join("") || `<div class="box-card" style="text-align:center;color:var(--muted);">لا توجد شركات متاحة حالياً.</div>`;
+}
+
+function openCompany(name) {
+  activeCompany = name;
+  document.getElementById("companiesSection").style.display = "none";
+  document.getElementById("productsSection").style.display = "block";
+  document.getElementById("activeCompTitle").textContent = name;
+  renderActiveProducts();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function backToCompanies() {
+  activeCompany = "";
+  document.getElementById("globalSearchInp").value = "";
+  document.getElementById("productsSection").style.display = "none";
+  document.getElementById("companiesSection").style.display = "block";
+}
+
+function onGlobalSearch() {
+  const q = normAr(document.getElementById("globalSearchInp").value || "");
+  switchTab("shop");
+  if (!q) {
+    if (!activeCompany) backToCompanies();
+    else renderActiveProducts();
+    return;
+  }
+  document.getElementById("companiesSection").style.display = "none";
+  document.getElementById("productsSection").style.display = "block";
+  document.getElementById("activeCompTitle").textContent = `نتائج البحث: "${document.getElementById("globalSearchInp").value.trim()}"`;
+  renderActiveProducts(q);
+}
+
+function productCardHtml(pr) {
+  const key = normAr(pr.company_name) + "||" + normAr(pr.item_name);
+  const inC = cart[key];
+  const qty = inC ? Number(inC.qty || 0) : 0;
+  const selOfferLbl = inC ? String(inC.offer_label || "") : "";
+  const directDisc = getDirectItemDiscount(pr);
+  const netP = Number(pr.net_price || 0);
+  let effNet = netP;
+  let discBadgeHtml = "";
+  if (directDisc) {
+    if (directDisc.discount_type === "fixed") {
+      effNet = Math.max(0, netP - Number(directDisc.discount_value || 0));
+      discBadgeHtml = `<span class="app-disc-badge">🔥 حسم تطبيق -${fmtInt(directDisc.discount_value)}</span>`;
+    } else {
+      effNet = Math.round(netP * (1 - Number(directDisc.discount_value || 0) / 100));
+      discBadgeHtml = `<span class="app-disc-badge">🔥 حسم تطبيق -${directDisc.discount_value}%</span>`;
+    }
+  }
+  const stk = Number(pr.stock_qty || 0);
+  const avHtml = stk > 50 ? `<span class="avail-pill avail-ok">✔ متوفر</span>` : (stk > 10 ? `<span class="avail-pill avail-quota">⚖️ حصة</span>` : `<span class="avail-pill avail-low">⚡ محدود</span>`);
+
+  const offers = (pr.offers || []).filter(o => o.audience !== "rep");
+  const safeC = esc(pr.company_name).replace(/'/g,"\\'");
+  const safeI = esc(pr.item_name).replace(/'/g,"\\'");
+  const offersHtml = offers.length > 0
+    ? `<div class="offers-wrap">${offers.map(o => {
+        const lbl = o.label || (o.qty + "+" + o.bonus);
+        const isAct = (qty >= Number(o.qty || 0) && selOfferLbl === lbl);
+        const extra = Number(o.extra_disc_pct || 0) > 0 ? ` (-${o.extra_disc_pct}%)` : "";
+        return `<button class="offer-chip ${o.type === 'exceptional' ? 'exceptional' : ''} ${isAct ? 'active-offer' : ''}" onclick="applyProductOffer('${safeC}','${safeI}',${Number(o.qty||0)},${Number(o.bonus||0)},${Number(o.extra_disc_pct||0)},'${esc(lbl).replace(/'/g,"\\'")}')">${o.type === 'exceptional' ? '🌟 ' : '🎁 '}${o.qty}+${o.bonus}${extra}</button>`;
+      }).join("")}</div>`
+    : (pr.offer_text ? `<div class="offers-wrap"><span class="offer-chip">🎁 ${esc(pr.offer_text)}</span></div>` : "");
+
+  const imgBox = pr.image_url
+    ? `<div class="prod-img"><img src="${esc(pr.image_url)}" loading="lazy" alt="${esc(pr.item_name)}"></div>`
+    : `<div class="prod-img"><span style="font-size:32px;opacity:0.4;">💊</span></div>`;
+
+  return `<div class="prod-card ${qty > 0 ? 'in-cart' : ''}">
+    ${discBadgeHtml}
+    ${imgBox}
+    <div class="prod-info">
+      <div class="prod-name">${esc(pr.item_name)}</div>
+      <div class="prod-comp">${esc(pr.company_name)} ${avHtml}</div>
+      <div class="price-row">
+        <span class="price-net">${fmtInt(effNet)} ل.س</span>
+        ${effNet < netP ? `<span class="price-old">${fmtInt(netP)}</span>` : ''}
+        ${pr.public_price ? `<span class="price-pub">عموم: ${fmtInt(pr.public_price)}</span>` : ''}
+      </div>
+      ${offersHtml}
+    </div>
+    <div class="prod-ctrl">
+      <div class="qty-bar">
+        <button class="qty-btn" onclick="stepCartQty('${safeC}','${safeI}', 1)">+</button>
+        <input class="qty-inp" type="number" min="0" value="${qty || ''}" placeholder="العدد" onchange="setCartQty('${safeC}','${safeI}', this.value)">
+        <button class="qty-btn" style="background:#64748b;" onclick="stepCartQty('${safeC}','${safeI}', -1)">−</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderActiveProducts(searchQ = "") {
+  const q = searchQ || normAr(document.getElementById("globalSearchInp")?.value || "");
+  const list = (catalog.products || []).filter(p => {
+    if (q) return normAr(p.item_name + " " + p.company_name + " " + p.offer_text).includes(q);
+    return !activeCompany || normAr(p.company_name) === normAr(activeCompany);
+  });
+  document.getElementById("activeCompCount").textContent = `${fmtInt(list.length)} صنف`;
+  const wrap = document.getElementById("productsContainer");
+  wrap.className = (viewMode === "list") ? "products-list" : "products-grid";
+  wrap.innerHTML = list.map(productCardHtml).join("") || `<div class="box-card" style="text-align:center;color:var(--muted);">لا توجد أصناف مطابقة.</div>`;
+}
+
+function findProduct(comp, item) {
+  return (catalog.products || []).find(p => normAr(p.company_name) === normAr(comp) && normAr(p.item_name) === normAr(item));
+}
+
+function computeBonusForQty(pr, qty, preferredLabel = "") {
+  const offers = (pr && pr.offers ? pr.offers : []).filter(o => o.audience !== "rep" && Number(o.qty || 0) > 0 && qty >= Number(o.qty));
+  if (offers.length === 0) return { bonus: 0, extra_disc_pct: 0, offer_label: "" };
+  const chosen = offers.find(o => preferredLabel && (o.label || (o.qty + "+" + o.bonus)) === preferredLabel)
+    || offers.sort((a, b) => Number(b.qty) - Number(a.qty))[0];
+  const mult = Math.floor(qty / Number(chosen.qty));
+  return { bonus: mult * Number(chosen.bonus || 0), extra_disc_pct: Number(chosen.extra_disc_pct || 0), offer_label: chosen.label || (chosen.qty + "+" + chosen.bonus) };
+}
+
+function applyProductOffer(comp, item, oQty, oBon, oDisc, oLbl) {
+  const pr = findProduct(comp, item); if (!pr) return;
+  const key = normAr(comp) + "||" + normAr(item);
+  const cur = cart[key];
+  const nextQty = (cur && cur.offer_label === oLbl) ? (Number(cur.qty || 0) + oQty) : oQty;
+  const mult = Math.floor(nextQty / Math.max(1, oQty));
+  cart[key] = {
+    company_name: pr.company_name, item_name: pr.item_name,
+    net_price: Number(pr.net_price || 0), public_price: Number(pr.public_price || 0),
+    qty: nextQty, bonus: mult * oBon, extra_disc_pct: oDisc, offer_label: oLbl
+  };
+  saveCart();
+  showToast(`🎁 تم تطبيق عرض ${oLbl}: العدد ${fmtInt(nextQty)} + بونص ${fmtInt(mult * oBon)}`);
+  renderActiveProducts(); renderOffersTab(); renderCart();
+}
+
+function setCartQty(comp, item, val) {
+  const pr = findProduct(comp, item); if (!pr) return;
+  const key = normAr(comp) + "||" + normAr(item);
+  const q = Math.max(0, parseInt(val || "0", 10) || 0);
+  if (q <= 0) { delete cart[key]; }
+  else {
+    const info = computeBonusForQty(pr, q, cart[key]?.offer_label || "");
+    cart[key] = {
+      company_name: pr.company_name, item_name: pr.item_name,
+      net_price: Number(pr.net_price || 0), public_price: Number(pr.public_price || 0),
+      qty: q, bonus: info.bonus, extra_disc_pct: info.extra_disc_pct, offer_label: info.offer_label
+    };
+  }
+  saveCart(); renderActiveProducts(); renderOffersTab(); renderCart();
+}
+
+function stepCartQty(comp, item, delta) {
+  const key = normAr(comp) + "||" + normAr(item);
+  const next = Math.max(0, Number(cart[key]?.qty || 0) + delta);
+  setCartQty(comp, item, next);
+}
+
+function clearCart() { if (!confirm("تفريغ السلة بالكامل؟")) return; cart = {}; saveCart(); renderCart(); renderActiveProducts(); }
+
+function renderOffersTab() {
+  const ds = catalog.discounts || [];
+  const modeLbls = { promo_code: "🎟️ رمز حسم خاص", streak: "🎯 حسم تكرار الطلبات", item_direct: "🔥 حسم مباشر على صنف", cart_tier: "🚀 حسم قيمة الفاتورة" };
+  document.getElementById("appDiscountsList").innerHTML = ds.length > 0
+    ? ds.map(d => {
+        const valStr = d.discount_type === "fixed" ? (fmtInt(d.discount_value) + " ل.س") : (d.discount_value + "%");
+        return `<div class="box-card" style="border-right:4px solid var(--accent);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <b>${esc(d.title || modeLbls[d.mode])}</b>
+            <span style="background:#dc2626;color:#fff;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:900;">حسم ${valStr}</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">
+            ${modeLbls[d.mode] || ''} ${d.target_item ? ' • الصنف: ' + esc(d.target_item) : (d.target_company ? ' • الشركة: ' + esc(d.target_company) : '')}
+            ${d.min_order_amount > 0 ? ' • حد أدنى: ' + fmtInt(d.min_order_amount) + ' ل.س' : ''}
+            ${d.expires_at ? ' • ينتهي: ' + esc(d.expires_at.slice(0,10)) : ''}
+          </div>
+          ${d.code ? `<div style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+            <span style="font-family:Consolas;font-weight:900;background:var(--card-2);border:1.5px dashed var(--accent);padding:4px 12px;border-radius:8px;direction:ltr;">${esc(d.code)}</span>
+            <button class="btn btn-amber" style="padding:5px 11px;font-size:11.5px;" onclick="copyAndApplyPromo('${esc(d.code)}')">✨ تطبيق بالسلة</button>
+          </div>` : ''}
+        </div>`;
+      }).join("")
+    : `<div class="box-card" style="text-align:center;color:var(--muted);">لا توجد حسومات مفاجئة حالياً — تابع الإشعارات باستمرار!</div>`;
+
+  const feat = (catalog.products || []).filter(p => (p.offers && p.offers.length > 0) || p.offer_text || getDirectItemDiscount(p));
+  document.getElementById("featuredOffersGrid").innerHTML = feat.map(productCardHtml).join("") || `<div class="box-card" style="text-align:center;color:var(--muted);">لا توجد أصناف بعروض حالياً.</div>`;
+}
+
+function copyAndApplyPromo(code) {
+  const inp = document.getElementById("promoCodeInp");
+  if (inp) inp.value = code;
+  try { navigator.clipboard.writeText(code); } catch(e){}
+  document.getElementById("notifsModal").classList.remove("open");
+  switchTab("cart");
+  renderCart();
+  showToast(`✨ تم تطبيق رمز الحسم [${code}] في السلة!`);
+}
+
+function computeCartBreakdown() {
+  const items = Object.values(cart).filter(x => Number(x.qty || 0) > 0);
+  let gross = 0, lineDisc = 0;
+  const reasons = [];
+  items.forEach(it => {
+    const pr = findProduct(it.company_name, it.item_name);
+    const lGross = Number(it.qty) * Number(it.net_price);
+    gross += lGross;
+    let dAmt = 0;
+    const dd = pr ? getDirectItemDiscount(pr) : null;
+    if (dd) {
+      dAmt = dd.discount_type === "fixed" ? Math.min(lGross, Number(dd.discount_value) * Number(it.qty)) : Math.round(lGross * Number(dd.discount_value) / 100);
+      if (dAmt > 0) reasons.push(`حسم صنف ${it.item_name}: -${fmtInt(dAmt)}`);
+    }
+    const oDisc = Number(it.extra_disc_pct || 0) > 0 ? Math.round((lGross - dAmt) * Number(it.extra_disc_pct) / 100) : 0;
+    if (oDisc > 0) reasons.push(`حسم عرض ${it.offer_label}: -${fmtInt(oDisc)}`);
+    lineDisc += (dAmt + oDisc);
+  });
+
+  let orderDisc = 0;
+  const afterLine = Math.max(0, gross - lineDisc);
+  const codeVal = (document.getElementById("promoCodeInp")?.value || "").trim().toUpperCase();
+  let promoMsg = "";
+  const ds = catalog.discounts || [];
+
+  if (codeVal) {
+    const pRule = ds.find(d => String(d.code || "").toUpperCase() === codeVal);
+    if (!pRule) promoMsg = "❌ رمز الحسم غير صالح أو منتهي الصلاحية.";
+    else if (pRule.max_uses_per_pharm > 0 && pRule.used_count >= pRule.max_uses_per_pharm) promoMsg = "⚠️ تم استنفاد الحد الأقصى لاستخدام هذا الرمز.";
+    else if (gross < Number(pRule.min_order_amount || 0)) promoMsg = `⚠️ الحد الأدنى لتفعيل الرمز هو ${fmtInt(pRule.min_order_amount)} ل.س.`;
+    else {
+      let base = afterLine;
+      if (pRule.target_item) base = items.filter(l => normAr(l.item_name) === normAr(pRule.target_item)).reduce((s, l) => s + l.qty * l.net_price, 0);
+      else if (pRule.target_company) base = items.filter(l => normAr(l.company_name) === normAr(pRule.target_company)).reduce((s, l) => s + l.qty * l.net_price, 0);
+      if (base <= 0) promoMsg = `⚠️ هذا الكود مخصص لـ (${pRule.target_item || pRule.target_company}) غير الموجود بالسلة.`;
+      else {
+        const pd = pRule.discount_type === "fixed" ? Math.min(base, Number(pRule.discount_value)) : Math.round(base * Number(pRule.discount_value) / 100);
+        orderDisc += pd;
+        reasons.push(`رمز [${codeVal}]: -${fmtInt(pd)}`);
+        promoMsg = `✅ تم تفعيل الرمز [${codeVal}] بخصم ${fmtInt(pd)} ل.س!`;
+      }
+    }
+  }
+
+  // Streak
+  const sRule = ds.filter(d => d.mode === "streak" && (Number(catalog.app_orders_this_month || 0) + 1) >= Number(d.min_orders_count || 1) && gross >= Number(d.min_order_amount || 0)).sort((a,b) => b.discount_value - a.discount_value)[0];
+  if (sRule) {
+    const rem = Math.max(0, afterLine - orderDisc);
+    const sd = sRule.discount_type === "fixed" ? Math.min(rem, Number(sRule.discount_value)) : Math.round(rem * Number(sRule.discount_value) / 100);
+    if (sd > 0) { orderDisc += sd; reasons.push(`حسم تكرار الطلبات: -${fmtInt(sd)}`); }
+  }
+
+  // Cart Tier
+  const tierRules = ds.filter(d => d.mode === "cart_tier").sort((a, b) => Number(a.min_order_amount) - Number(b.min_order_amount));
+  const bestTier = tierRules.filter(d => gross >= Number(d.min_order_amount || 0)).pop();
+  const nextTier = tierRules.find(d => gross < Number(d.min_order_amount || 0));
+  if (bestTier) {
+    const rem = Math.max(0, afterLine - orderDisc);
+    const td = bestTier.discount_type === "fixed" ? Math.min(rem, Number(bestTier.discount_value)) : Math.round(rem * Number(bestTier.discount_value) / 100);
+    if (td > 0) { orderDisc += td; reasons.push(`حسم شريحة السلة: -${fmtInt(td)}`); }
+  }
+
+  const totalDisc = Math.min(gross, lineDisc + orderDisc);
+  return { items, gross, totalDisc, net: Math.max(0, gross - totalDisc), reasons, promoMsg, nextTier };
+}
+
+function applyPromoManual() { renderCart(); }
+
+function renderCart() {
+  const c = computeCartBreakdown();
+  const wrap = document.getElementById("cartItemsWrap");
+  const chkBox = document.getElementById("cartCheckoutBox");
+  const boost = document.getElementById("cartBoosterBox");
+
+  if (c.items.length === 0) {
+    wrap.innerHTML = `<div class="box-card" style="text-align:center;color:var(--muted);padding:26px;">السلة فارغة حالياً — تصفح الشركات وأضف الأصناف المطلوبة.</div>`;
+    chkBox.style.display = "none";
+    boost.style.display = "none";
+    return;
+  }
+  chkBox.style.display = "block";
+  if (c.nextTier) {
+    const diff = Number(c.nextTier.min_order_amount) - c.gross;
+    const valTxt = c.nextTier.discount_type === "fixed" ? (fmtInt(c.nextTier.discount_value) + " ل.س") : (c.nextTier.discount_value + "%");
+    boost.style.display = "flex";
+    boost.innerHTML = `<div>🚀 أضف أصنافاً بقيمة <b>${fmtInt(diff)} ل.س</b> لتفعيل حسم <b>${valTxt}</b> على كامل الفاتورة!</div>`;
+  } else { boost.style.display = "none"; }
+
+  wrap.innerHTML = c.items.map(it => {
+    const safeC = esc(it.company_name).replace(/'/g,"\\'");
+    const safeI = esc(it.item_name).replace(/'/g,"\\'");
+    return `<div class="box-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;">
+      <div style="flex:1;">
+        <div style="font-weight:900;font-size:13px;">${esc(it.item_name)}</div>
+        <div style="font-size:11px;color:var(--muted);">${esc(it.company_name)} • نت: ${fmtInt(it.net_price)} ${it.bonus > 0 ? `<b style="color:#059669;"> | بونص +${fmtInt(it.bonus)}</b>` : ''}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <button class="qty-btn" style="width:28px;height:28px;" onclick="stepCartQty('${safeC}','${safeI}',1)">+</button>
+        <b style="min-width:26px;text-align:center;">${fmtInt(it.qty)}</b>
+        <button class="qty-btn" style="width:28px;height:28px;background:#64748b;" onclick="stepCartQty('${safeC}','${safeI}',-1)">−</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("promoStatusLbl").textContent = c.promoMsg || "";
+  document.getElementById("promoStatusLbl").style.color = c.promoMsg.startsWith("✅") ? "#059669" : "#dc2626";
+
+  document.getElementById("cartTotalsBox").innerHTML = `
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>الإجمالي قبل الحسم:</span><b>${fmtInt(c.gross)} ل.س</b></div>
+    ${c.totalDisc > 0 ? `<div style="display:flex;justify-content:space-between;color:#059669;margin-bottom:4px;"><span>🎉 حسومات التطبيق الخاصة:</span><b>-${fmtInt(c.totalDisc)} ل.س</b></div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">${c.reasons.map(esc).join(" • ")}</div>` : ''}
+    <div style="display:flex;justify-content:space-between;border-top:1.5px solid var(--border);padding-top:7px;font-size:16px;font-weight:900;color:var(--brand-btn);">
+      <span>الصافي النهائي:</span><span>${fmtInt(c.net)} ل.س جديدة</span>
+    </div>
+    <div style="text-align:left;font-size:11px;color:var(--muted);margin-top:2px;">المعادل بالقديمة: ${fmtInt(c.net * 100)} ل.س قديمة</div>`;
+}
+
+async function submitPharmacyOrder() {
+  const c = computeCartBreakdown();
+  if (c.items.length === 0) return;
+  const btn = document.getElementById("btnSubmitOrder");
+  btn.disabled = true; btn.textContent = "⏳ جاري إرسال الطلبية...";
+  try {
+    const res = await apiCall({
+      action: "pharmacy_submit_order",
+      pharmacy_name: profile.pharmacy_name,
+      region_name: profile.region_name,
+      address: profile.address,
+      phone: profile.phone,
+      promo_code: (document.getElementById("promoCodeInp")?.value || "").trim().toUpperCase(),
+      notes: (document.getElementById("orderNotesInp")?.value || "").trim(),
+      lines: c.items
+    });
+    if (res.ok) {
+      cart = {}; saveCart();
+      document.getElementById("promoCodeInp").value = "";
+      document.getElementById("orderNotesInp").value = "";
+      let msg = `✅ تم إرسال الطلبية #${res.order_id} بنجاح!`;
+      if (res.discount_amount > 0) msg += `\n🎉 وفّرت ${fmtInt(res.discount_amount)} ل.س بحسومات التطبيق!`;
+      if (res.loyalty_update) {
+        msg += res.loyalty_update.status === "completed"
+          ? `\n🏅 مبارك! اكتملت بطاقة الولاء الخاصة بك — رقم بطاقتك: ${res.loyalty_update.claim_code}`
+          : `\n🏅 تم وضع الختم الإلكتروني (${res.loyalty_update.stamps_count}) على بطاقة الولاء!`;
+      }
+      alert(msg);
+      await loadCatalog(false);
+      switchTab(res.loyalty_update && res.loyalty_update.status === "completed" ? "loyalty" : "orders");
+    } else {
+      alert(res.message || "تعذر إرسال الطلبية");
+    }
+  } catch (e) { alert("خطأ في الاتصال بالسيرفر"); }
+  btn.disabled = false; btn.textContent = "✅ إرسال الطلبية الآن";
+}
+
+// ==================== LOYALTY CARD WITH ELECTRONIC LOGO STAMP + PDF + WHATSAPP CLAIM ====================
+function daysRemainingFrom(expYmd) {
+  if (!expYmd) return 0;
+  const now = new Date(); now.setHours(0,0,0,0);
+  const exp = new Date(expYmd.slice(0,10) + "T00:00:00");
+  return Math.max(0, Math.ceil((exp - now) / 86400000));
+}
+
+function renderLoyaltyTab() {
+  const wrap = document.getElementById("loyaltyContainer");
+  const cfg = catalog.loyalty_config || { program_name: "برنامج الولاء والشراكة الموثوقة", required_orders: 5, min_order_value: 200000, target_total_value: 1000000, duration_days: 30, reward_text: "حسم أو هدية خاصة" };
+  const card = catalog.loyalty_card;
+  const wh = catalog.warehouse_name || "شركة ISC التجارية";
+
+  const rulesHtml = `<div class="box-card" style="border-right:4px solid #d4af37;">
+    <div style="font-size:14.5px;font-weight:900;margin-bottom:8px;">📜 تعليمات وشروط ${esc(cfg.program_name)}</div>
+    <ul style="margin:0;padding-right:18px;font-size:12.5px;line-height:1.9;">
+      <li>اطلب عبر التطبيق عدد <b>${fmtInt(cfg.required_orders)} طلبيات</b> مؤهلة خلال مدة <b>${fmtInt(cfg.duration_days)} يوماً</b> من تاريخ الاشتراك.</li>
+      <li>الحد الأدنى لقيمة الطلبية الواحدة لتختيم البطاقة إلكترونياً: <b>${fmtInt(cfg.min_order_value)} ل.س جديدة</b>.</li>
+      <li>إجمالي قيمة المشتريات المطلوبة لإتمام البطاقة: <b>${fmtInt(cfg.target_total_value)} ل.س جديدة</b>.</li>
+      <li><b>المكافأة عند إتمام البطاقة:</b> <span style="color:#059669;font-weight:900;">${esc(cfg.reward_text)}</span>.</li>
+      <li>يوضع <b>الختم الإلكتروني بشعار المستودع</b> تلقائياً على بطاقتك مع كل طلبية مؤهلة، وعند اكتمال البطاقة يظهر لك <b>رقم البطاقة الرسمي</b> لتنزيلها كملف <b>PDF</b> وإرسالها لإدارة المستودع واستلام مكافأتك فوراً.</li>
+    </ul>
+  </div>`;
+
+  if (!card || card.is_expired) {
+    wrap.innerHTML = `
+      <div class="loyalty-visual-card" style="text-align:center;">
+        <div style="font-size:38px;">🏅</div>
+        <h2 style="margin:6px 0;font-size:18px;">${esc(cfg.program_name)}</h2>
+        <p style="margin:0 0 12px 0;font-size:12.5px;color:#cbd5e1;">${card && card.is_expired ? 'انتهت مدة دورتك السابقة — يمكنك الاشتراك بدورة جديدة الآن!' : 'اشترك مجاناً لتجمع الأختام الإلكترونية وتحصل على حسومات وهدايا حصرية للصيدليات الشريكة'}</p>
+        <button class="btn btn-amber" style="padding:12px 26px;font-size:15px;" onclick="subscribeLoyalty()">✨ الاشتراك في بطاقة الولاء الآن</button>
+      </div>
+      ${rulesHtml}`;
+    return;
+  }
+
+  const reqOrd = Math.max(1, Number(cfg.required_orders || 5));
+  const targetVal = Math.max(1, Number(cfg.target_total_value || 1));
+  const stamps = card.stamps || [];
+  const pctVal = Math.min(100, Math.round((Number(card.total_value || 0) / targetVal) * 100));
+  const remDays = daysRemainingFrom(card.expires_at);
+  const isCompleted = (card.status === "completed");
+
+  let slotsHtml = "";
+  for (let i = 0; i < reqOrd; i++) {
+    const st = stamps[i];
+    if (st) {
+      const sealInner = catalog.warehouse_logo
+        ? `<img src="${esc(catalog.warehouse_logo)}" class="st-logo" alt="ختم">`
+        : `<div class="st-seal">ISC ✓</div>`;
+      slotsHtml += `<div class="stamp-slot stamped">${sealInner}<div class="st-date">${esc(String(st.date || '').slice(5,10))}</div></div>`;
+    } else {
+      slotsHtml += `<div class="stamp-slot"><span style="font-size:17px;font-weight:900;opacity:0.45;">${i + 1}</span><span style="font-size:9px;opacity:0.65;">ختم ${i + 1}</span></div>`;
+    }
+  }
+
+  wrap.innerHTML = `
+    <div class="loyalty-visual-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <div style="font-size:11px;color:#fde047;font-weight:800;">${esc(wh)}</div>
+          <div style="font-size:16.5px;font-weight:900;">🏅 ${esc(cfg.program_name)}</div>
+          <div style="font-size:11.5px;color:#cbd5e1;margin-top:2px;">صيدلية ${esc(profile.pharmacy_name)}</div>
+        </div>
+        <div style="text-align:left;">
+          <span style="background:${isCompleted ? '#059669' : '#d97706'};padding:3px 10px;border-radius:99px;font-size:11px;font-weight:900;">${isCompleted ? '🎉 مكتملة ومستحقة!' : `⏳ متبقي ${fmtInt(remDays)} يوم`}</span>
+        </div>
+      </div>
+
+      <div class="stamps-grid">${slotsHtml}</div>
+
+      <div style="font-size:12px;display:flex;justify-content:space-between;font-weight:800;">
+        <span>التقدم المالي: ${fmtInt(card.total_value || 0)} / ${fmtInt(cfg.target_total_value || 0)} ل.س</span>
+        <span style="color:#fde047;">${pctVal}%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pctVal}%;"></div></div>
+      <div style="font-size:11px;color:#cbd5e1;margin-top:6px;display:flex;justify-content:space-between;">
+        <span>الأختام: ${fmtInt(stamps.length)} / ${fmtInt(reqOrd)}</span>
+        <span>تنتهي في: <b dir="ltr">${esc(String(card.expires_at || '').slice(0,10))}</b></span>
+      </div>
+
+      ${isCompleted ? `
+        <div class="claim-code-box">
+          <div style="font-size:11.5px;font-weight:900;">🎉 بطاقتك جاهزة — رقم البطاقة الرسمي للإرسال:</div>
+          <div class="cc-num">${esc(card.claim_code)}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+          <button class="btn btn-green" onclick="downloadLoyaltyCardPdf()">📄 حفظ البطاقة PDF لهاتفك</button>
+          <button class="btn btn-amber" onclick="sendLoyaltyClaimWhatsApp()">📲 إرسال الرقم للمستودع</button>
+        </div>
+        <button class="btn btn-soft" style="width:100%;margin-top:8px;" onclick="subscribeLoyalty()">🔄 بدء دورة بطاقة ولاء جديدة</button>
+      ` : ''}
+    </div>
+    ${rulesHtml}`;
+}
+
+async function subscribeLoyalty() {
+  showToast("جاري تفعيل اشتراكك في بطاقة الولاء...");
+  const res = await apiCall({
+    action: "pharmacy_subscribe_loyalty",
+    pharmacy_name: profile.pharmacy_name,
+    region_name: profile.region_name,
+    address: profile.address,
+    phone: profile.phone
+  });
+  if (res.ok) {
+    showToast("✅ " + (res.message || "تم الاشتراك بنجاح!"));
+    await loadCatalog(false);
+  } else {
+    alert(res.message || "تعذر الاشتراك حالياً");
+  }
+}
+
+function downloadLoyaltyCardPdf() {
+  const card = catalog.loyalty_card;
+  const cfg = catalog.loyalty_config || {};
+  if (!card) return;
+  const wh = catalog.warehouse_name || "شركة ISC التجارية";
+  const reqOrd = Math.max(1, Number(cfg.required_orders || 5));
+  const stamps = card.stamps || [];
+  let slots = "";
+  for (let i = 0; i < reqOrd; i++) {
+    const st = stamps[i];
+    const seal = catalog.warehouse_logo
+      ? `<img src="${esc(catalog.warehouse_logo)}" style="width:52px;height:52px;object-fit:contain;border-radius:50%;">`
+      : `<div style="width:52px;height:52px;border-radius:50%;background:#0b1120;color:#fde047;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;">ISC ✓</div>`;
+    slots += `<div style="width:94px;height:94px;border-radius:50%;border:2.5px solid #d4af37;background:#fefce8;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;">
+      ${seal}
+      <div style="font-size:9px;font-weight:900;color:#0f172a;margin-top:2px;direction:ltr;">${st ? esc(st.date) : ''}</div>
+      <div style="font-size:8.5px;color:#0369a1;font-weight:800;">${st ? ('#' + st.order_id) : ''}</div>
+    </div>`;
+  }
+  const pdfDoc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>بطاقة_الولاء_${esc(card.claim_code)}</title>
+  <style>@page{size:A5 landscape;margin:6mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}body{margin:0;font-family:'Segoe UI',Tahoma,Arial;background:#e2e8f0;direction:rtl;}.card{max-width:198mm;margin:10px auto;background:#fff;border:3px solid #0b1120;outline:2px solid #d4af37;outline-offset:-8px;border-radius:14px;padding:18px 22px;}.no-p{text-align:center;padding:10px;background:#0b1120;color:#fff;}@media print{.no-p{display:none;}body{background:#fff;}.card{margin:0;}}</style>
+  </head><body>
+  <div class="no-p"><button onclick="window.print()" style="background:#059669;color:#fff;border:none;padding:9px 20px;border-radius:8px;font-weight:900;cursor:pointer;font-family:inherit;">💾 حفظ البطاقة PDF / طباعة</button></div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #d4af37;padding-bottom:10px;margin-bottom:12px;">
+      <div>
+        <div style="font-size:20px;font-weight:900;color:#0b1120;">${esc(wh)}</div>
+        <div style="font-size:13px;font-weight:800;color:#0284c7;">🏅 ${esc(cfg.program_name || 'بطاقة الولاء والشراكة الموثوقة')}</div>
+      </div>
+      ${catalog.warehouse_logo ? `<img src="${esc(catalog.warehouse_logo)}" style="max-height:58px;max-width:140px;object-fit:contain;">` : ''}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font-size:12.5px;margin-bottom:14px;">
+      <div><b>الصيدلية:</b> ${esc(profile.pharmacy_name)}</div>
+      <div><b>المنطقة:</b> ${esc(profile.region_name || '—')}</div>
+      <div><b>قيمة المشتريات بالدورة:</b> ${fmtInt(card.total_value)} ل.س جديدة</div>
+      <div><b>تاريخ الإتمام:</b> <span dir="ltr">${esc(String(card.completed_at || '').slice(0,10))}</span></div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:14px 0;">${slots}</div>
+    <div style="background:linear-gradient(135deg,#0b1120,#172554);color:#fff;border:2px solid #d4af37;border-radius:12px;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:13px;font-weight:800;color:#fde047;">رقم بطاقة الولاء الرسمي (للتحقق والاستلام):</span>
+      <span style="font-family:Consolas,monospace;font-size:20px;font-weight:900;letter-spacing:1.5px;direction:ltr;">${esc(card.claim_code)}</span>
+    </div>
+    <div style="margin-top:8px;font-size:11.5px;color:#065f46;font-weight:800;text-align:center;">المكافأة المستحقة: ${esc(cfg.reward_text || '')}</div>
+    <div style="margin-top:10px;text-align:center;font-size:9px;color:#94a3b8;">شركة ISC للحلول البرمجية</div>
+  </div></body></html>`;
+  const w = window.open("", "_blank");
+  if (w) { w.document.open(); w.document.write(pdfDoc); w.document.close(); setTimeout(() => w.print(), 350); }
+  else { alert("اسمح بالنوافذ المنبثقة لحفظ بطاقة الولاء PDF."); }
+}
+
+function sendLoyaltyClaimWhatsApp() {
+  const card = catalog.loyalty_card;
+  if (!card || !card.claim_code) return;
+  const text = `مرحباً إدارة ${catalog.warehouse_name || ''}%0Aتمت تعبئة بطاقة الولاء الخاصة بنا بالكامل ✅%0A🏥 الصيدلية: ${profile.pharmacy_name}%0A📍 المنطقة: ${profile.region_name || ''}%0A🏅 رقم البطاقة الرسمي: ${card.claim_code}%0Aيرجى اعتماد المكافأة المستحقة، وشكراً لتعاونكم.`;
+  const cleanPhone = String(catalog.warehouse_phone || "").replace(/[^\d]/g, "");
+  const waPhone = cleanPhone.startsWith("09") ? ("963" + cleanPhone.slice(1)) : cleanPhone;
+  const url = waPhone ? `https://wa.me/${waPhone}?text=${text}` : `https://wa.me/?text=${text}`;
+  window.open(url, "_blank");
+}
+
+// ==================== MY ORDERS + ONE-CLICK REORDER ====================
+function renderMyOrders() {
+  const ords = catalog.orders || [];
+  document.getElementById("myOrdersWrap").innerHTML = ords.length > 0
+    ? ords.map(o => `<div class="box-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <b>طلبية #${fmtInt(o.order_id)}</b>
+          <span style="font-size:11px;color:var(--muted);direction:ltr;">${esc(String(o.created_at || '').slice(0,16))}</span>
+        </div>
+        <div style="font-size:12px;white-space:pre-wrap;line-height:1.6;margin-bottom:6px;">${esc(o.items_text)}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border-top:1px solid var(--border);padding-top:7px;">
+          <div>
+            <b style="color:var(--brand-btn);font-size:14px;">الصافي: ${fmtInt(o.total_amount)} ل.س</b>
+            ${Number(o.discount_amount || 0) > 0 ? `<div style="font-size:11px;color:#059669;font-weight:800;">🎉 وفّرت: ${fmtInt(o.discount_amount)} ل.س</div>` : ''}
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:${o.is_printed ? '#dcfce7' : '#fef3c7'};color:${o.is_printed ? '#166534' : '#92400e'};">${o.is_printed ? '✓ تم التحضير' : '⏳ قيد المراجعة'}</span>
+            ${o.items_json ? `<button class="btn btn-soft" style="padding:5px 9px;font-size:11.5px;" onclick="reorderPastOrder('${o.order_id}')">🔄 إعادة طلب</button>` : ''}
+          </div>
+        </div>
+      </div>`).join("")
+    : `<div class="box-card" style="text-align:center;color:var(--muted);padding:24px;">لم تقم بإرسال أي طلبيات بعد.</div>`;
+}
+
+function reorderPastOrder(orderId) {
+  const o = (catalog.orders || []).find(x => String(x.order_id) === String(orderId));
+  if (!o || !o.items_json) return;
+  try {
+    const lns = JSON.parse(o.items_json);
+    let added = 0;
+    lns.forEach(ln => {
+      const pr = findProduct(ln.company_name, ln.item_name);
+      if (pr && Number(ln.qty || 0) > 0) {
+        const key = normAr(pr.company_name) + "||" + normAr(pr.item_name);
+        const info = computeBonusForQty(pr, Number(ln.qty));
+        cart[key] = { company_name: pr.company_name, item_name: pr.item_name, net_price: Number(pr.net_price), public_price: Number(pr.public_price), qty: Number(ln.qty), bonus: info.bonus, extra_disc_pct: info.extra_disc_pct, offer_label: info.offer_label };
+        added++;
+      }
+    });
+    saveCart(); renderCart(); switchTab("cart");
+    showToast(`🔄 تم نسخ ${fmtInt(added)} صنف إلى السلة — يمكنك التعديل والإرسال!`);
+  } catch (e) {}
+}
+
+// ==================== NOTIFICATIONS ====================
+function renderNotificationsBadge() {
+  const ns = catalog.notifications || [];
+  const unread = ns.filter(n => !seenNotifs.includes(String(n.notif_id))).length;
+  const dot = document.getElementById("notifDot");
+  if (dot) { dot.textContent = fmtInt(unread); dot.style.display = unread > 0 ? "inline-block" : "none"; }
+}
+
+function openNotifsModal() {
+  const ns = catalog.notifications || [];
+  seenNotifs = ns.map(n => String(n.notif_id));
+  localStorage.setItem("ISC_PHARM_SEEN_NOTIFS", JSON.stringify(seenNotifs));
+  renderNotificationsBadge();
+  document.getElementById("notifsListWrap").innerHTML = ns.length > 0
+    ? ns.map(n => `<div class="box-card" style="padding:10px;border-right:4px solid var(--accent);">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;">
+          <span>${n.type === 'offer' ? '🎁' : (n.type === 'new_stock' ? '🆕' : '📢')} ${esc(n.title)}</span>
+          <span style="font-size:10px;color:var(--muted);direction:ltr;">${esc(String(n.created_at || '').slice(0,10))}</span>
+        </div>
+        <div style="font-size:12px;margin-top:4px;line-height:1.5;">${esc(n.body)}</div>
+        ${n.promo_code ? `<div style="margin-top:8px;display:flex;gap:7px;align-items:center;">
+          <span style="font-family:Consolas;font-weight:900;padding:3px 10px;border:1.5px dashed var(--accent);border-radius:8px;direction:ltr;">${esc(n.promo_code)}</span>
+          <button class="btn btn-amber" style="padding:5px 10px;font-size:11.5px;" onclick="copyAndApplyPromo('${esc(n.promo_code)}')">✨ انسخ وطبّق الكود</button>
+        </div>` : ''}
+      </div>`).join("")
+    : `<div style="text-align:center;color:var(--muted);padding:18px;">لا توجد إشعارات حالياً.</div>`;
+  document.getElementById("notifsModal").classList.add("open");
+}
+
+function switchTab(t) {
+  ["shop", "offers", "loyalty", "cart", "orders"].forEach(k => {
+    document.getElementById("pane_" + k)?.classList.toggle("active", k === t);
+    document.getElementById("bn_" + k)?.classList.toggle("active", k === t);
+  });
+  if (t === "cart") renderCart();
+  if (t === "loyalty") renderLoyaltyTab();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+initTheme();
+if (profile.pharmacy_name) loadCatalog(false);
+else openProfileModal();
+</script>
+</body>
+</html>
